@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Beyond Death — Bardo Study Group Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+Tibetan:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment:      #f5f0e8;
+    --parchment-deep: #ece3d4;
+    --parchment-card: #efe7d9;
+    --ink:            #1a1208;
+    --dark-brown:     #3d2e12;
+    --accent:         #5c3d1e;
+    --border:         #c8b898;
+    --phonetic:       #7a6040;
+    --rule:           #d8ccb6;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse at top, #f8f4ec 0%, var(--parchment) 60%),
+      var(--parchment);
+    color: var(--ink);
+    font-family: 'Gentium Plus', Georgia, 'Times New Roman', serif;
+    font-size: 1.075rem;
+    line-height: 1.72;
+    padding: 0 1.25rem 5rem;
+  }
+
+  .wrap { max-width: 46rem; margin: 0 auto; }
+
+  .tib {
+    font-family: 'Noto Serif Tibetan', 'Gentium Plus', serif;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  /* ---------- Masthead ---------- */
+  header.masthead {
+    text-align: center;
+    padding: 3.5rem 0 2rem;
+    border-bottom: 1px double var(--border);
+    margin-bottom: 2.5rem;
+  }
+  .yigo {
+    font-family: 'Noto Serif Tibetan', serif;
+    font-size: 2.1rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.6rem;
+    line-height: 1;
+  }
+  header.masthead .eyebrow {
+    font-variant: small-caps;
+    letter-spacing: 0.22em;
+    font-size: 0.82rem;
+    color: var(--phonetic);
+    margin: 0 0 0.4rem;
+  }
+  header.masthead h1 {
+    font-size: 2.35rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin: 0 0 0.35rem;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  header.masthead .byline {
+    font-style: italic;
+    color: var(--dark-brown);
+    margin: 0 0 1.4rem;
+    font-size: 1.05rem;
+  }
+  .meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    justify-content: center;
+    font-size: 0.86rem;
+    color: var(--phonetic);
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+  }
+  .meta b { color: var(--accent); font-weight: 700; }
+
+  /* ---------- Table of sessions ---------- */
+  nav.toc {
+    background: var(--parchment-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.4rem 1.6rem 1.5rem;
+    margin-bottom: 3rem;
+  }
+  nav.toc h2 {
+    font-variant: small-caps;
+    letter-spacing: 0.14em;
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin: 0 0 0.9rem;
+    font-weight: 700;
+  }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; }
+  nav.toc li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding: 0.34rem 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+  nav.toc li:last-child { border-bottom: none; }
+  nav.toc .sess {
+    font-variant: small-caps;
+    letter-spacing: 0.1em;
+    font-size: 0.78rem;
+    color: var(--phonetic);
+    white-space: nowrap;
+    min-width: 5.2rem;
+  }
+  nav.toc a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  nav.toc a:hover { border-bottom-color: var(--accent); }
+  nav.toc .pages {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--phonetic);
+    white-space: nowrap;
+  }
+
+  /* ---------- Session sections ---------- */
+  details.session {
+    margin-bottom: 2.6rem;
+    border-top: 1px double var(--border);
+    padding-top: 1.6rem;
+  }
+  details.session > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+  }
+  details.session > summary::-webkit-details-marker { display: none; }
+  .sess-num {
+    font-variant: small-caps;
+    letter-spacing: 0.16em;
+    font-size: 0.8rem;
+    color: var(--phonetic);
+    font-weight: 700;
+    white-space: nowrap;
+    padding-top: 0.55rem;
+  }
+  .sess-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin: 0;
+  }
+  .sess-title .caret {
+    color: var(--border);
+    font-size: 0.9rem;
+    margin-left: 0.4rem;
+    transition: transform 0.2s;
+    display: inline-block;
+  }
+  details.session[open] .sess-title .caret { transform: rotate(90deg); }
+  .orient {
+    font-style: italic;
+    color: var(--dark-brown);
+    margin: 0.9rem 0 1.6rem;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--border);
+    font-size: 1rem;
+  }
+
+  h3 {
+    font-size: 1.18rem;
+    color: var(--accent);
+    margin: 2rem 0 0.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  h3 .num {
+    font-variant: small-caps;
+    color: var(--phonetic);
+    font-size: 0.9rem;
+    margin-right: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  p { margin: 0.7rem 0; }
+
+  ul.points { margin: 0.6rem 0 0.9rem; padding-left: 0; list-style: none; }
+  ul.points > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.55rem;
+  }
+  ul.points > li::before {
+    content: "❖";
+    position: absolute;
+    left: 0;
+    top: 0.02em;
+    color: var(--border);
+    font-size: 0.82rem;
+  }
+  ul.points ul {
+    list-style: none;
+    margin: 0.4rem 0 0.2rem;
+    padding-left: 0.4rem;
+  }
+  ul.points ul li {
+    position: relative;
+    padding-left: 1.2rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.98rem;
+  }
+  ul.points ul li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--phonetic);
+  }
+
+  .term { font-weight: 700; color: var(--dark-brown); }
+  .foreign { font-style: italic; }
+
+  .image-note {
+    background: var(--parchment-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 2px;
+    padding: 0.7rem 1rem;
+    margin: 1rem 0;
+    font-size: 0.97rem;
+  }
+  .image-note .lbl {
+    font-variant: small-caps;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.8rem;
+    margin-right: 0.4rem;
+  }
+
+  .takeaway {
+    margin-top: 1.8rem;
+    padding: 1.1rem 1.3rem;
+    background: linear-gradient(var(--parchment-deep), var(--parchment-card));
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .takeaway .lbl {
+    display: block;
+    font-variant: small-caps;
+    letter-spacing: 0.14em;
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .takeaway p { margin: 0; font-size: 1rem; }
+
+  /* ---------- Glossary ---------- */
+  section.glossary {
+    margin-top: 3.5rem;
+    border-top: 1px double var(--border);
+    padding-top: 1.8rem;
+  }
+  section.glossary h2 {
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin: 0 0 0.4rem;
+  }
+  section.glossary .sub {
+    font-style: italic;
+    color: var(--dark-brown);
+    margin: 0 0 1.4rem;
+    font-size: 0.98rem;
+  }
+  dl.gloss { margin: 0; }
+  dl.gloss > div {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.4rem 1.1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px dotted var(--rule);
+    align-items: baseline;
+  }
+  dl.gloss > div:last-child { border-bottom: none; }
+  dl.gloss dt { margin: 0; }
+  dl.gloss .script {
+    font-family: 'Noto Serif Tibetan', serif;
+    font-size: 1.35rem;
+    color: var(--accent);
+    line-height: 1.1;
+    display: block;
+  }
+  dl.gloss .phon {
+    font-style: italic;
+    color: var(--phonetic);
+    font-size: 0.9rem;
+    display: block;
+    margin-top: 0.15rem;
+  }
+  dl.gloss dd { margin: 0; }
+  dl.gloss dd .head {
+    font-weight: 700;
+    color: var(--dark-brown);
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.6rem;
+    border-top: 1px double var(--border);
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--phonetic);
+    line-height: 1.6;
+  }
+  footer .yigo-sm {
+    font-family: 'Noto Serif Tibetan', serif;
+    font-size: 1.3rem;
+    color: var(--border);
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+  footer a { color: var(--accent); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 34rem) {
+    body { font-size: 1.02rem; }
+    header.masthead h1 { font-size: 1.85rem; }
+    .sess-title { font-size: 1.32rem; }
+    details.session > summary { flex-direction: column; gap: 0.2rem; }
+    .sess-num { padding-top: 0; }
+    dl.gloss > div { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    nav.toc { break-inside: avoid; }
+    details.session { break-inside: avoid; }
+    details.session > summary .caret { display: none; }
+  }
+
+  a.anchor { position: relative; top: -1rem; visibility: hidden; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <span class="yigo">༄༅།</span>
+    <p class="eyebrow">Bardo Study Group · Reading Notes</p>
+    <h1>Mind Beyond Death</h1>
+    <p class="byline">Dzogchen Ponlop Rinpoche — a working outline of key points</p>
+    <div class="meta">
+      <span>Section: <b>The Natural Bardo of This Life</b></span>
+      <span>Sessions covered: <b>1–2</b></span>
+      <span>Last updated: <b>9 Aug 2026</b></span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <h2>Sessions</h2>
+    <ol>
+      <li>
+        <span class="sess">Session 1</span>
+        <a href="#s1">Pure Delusion — The Natural Bardo of This Life</a>
+        <span class="pages">pp. 27–43</span>
+      </li>
+      <li>
+        <span class="sess">Session 2</span>
+        <a href="#s2">The Stage of Meditation &amp; the Practices</a>
+        <span class="pages">pp. 43–59</span>
+      </li>
+      <li>
+        <span class="sess">Reference</span>
+        <a href="#glossary">Glossary of Key Terms</a>
+        <span class="pages">Tib. / Skt.</span>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- ============================================================= -->
+  <!-- SESSION 1                                                     -->
+  <!-- ============================================================= -->
+  <span id="s1" class="anchor"></span>
+  <details class="session" open>
+    <summary>
+      <span class="sess-num">Session 1</span>
+      <h2 class="sess-title">Pure Delusion — The Natural Bardo of This Life<span class="caret">›</span></h2>
+    </summary>
+
+    <p class="orient">How to make this life meaningful and bring its appearances onto the path — because this is the one bardo where we still have a body and the equipment to train the mind.</p>
+
+    <h3><span class="num">I</span>This Life Is the Training Ground</h3>
+    <ul class="points">
+      <li>What takes rebirth is <span class="term">mind</span> — individual consciousness, not the body.</li>
+      <li>Mind relates to the body as a traveler to a temporary lodging: we are guests on a lease signed in a past life, of unknown length, subject to eviction at any time.</li>
+      <li>Where we go next — palace or street — depends entirely on our own actions and effort.</li>
+      <li>Stability and insight built now support us through the death bardos; unexamined negative patterns will condition our suffering later, just as reliably.</li>
+      <li>Anchored in the first of the <span class="foreign">Root Verses of the Six Bardos</span>: abandon laziness; establish yourself in hearing, contemplating, and meditating without distraction.</li>
+    </ul>
+
+    <h3><span class="num">II</span>The Dance of Appearances</h3>
+    <ul class="points">
+      <li><span class="term">Appearance</span> = everything experienced through the faculty of mind: the five senses, plus thoughts and emotions.</li>
+      <li>Appearances are momentary, produced by countless shifting causes and conditions, arising unceasingly.</li>
+      <li>Two sides: the perceiving (subject) aspect and the perceived (object) aspect — the whole driven by karmic momentum.</li>
+    </ul>
+
+    <h3><span class="num">III</span>Pure vs. Impure Appearance</h3>
+    <ul class="points">
+      <li><span class="term">Pure appearance</span>: how realized beings perceive — the luminous display of awareness, without fixation or clinging.</li>
+      <li><span class="term">Impure appearance</span>: how ordinary beings perceive — relative appearances mistaken as solid, separate, external.</li>
+      <li><b>Key claim:</b> there is no ultimate difference between them — the nature of all appearances is the same clear, luminous emptiness. The difference is only in perception, but <em>relatively</em> that difference is "disastrous," the beginning of our loss of sanity.</li>
+      <li>From this root ignorance flow ego-clinging, endless imputation (labeling self and world), gain/loss, hope/fear — and the <span class="term">kleshas</span>: the three poisons (passion, aggression, ignorance) plus jealousy and pride.</li>
+    </ul>
+
+    <h3><span class="num">IV</span>Embodied Mind</h3>
+    <ul class="points">
+      <li>The body-by-the-window image: your body sits still while your mind wanders to the office or the Ganges. In <em>this</em> life the thought dissolves and you stay in your chair.</li>
+      <li>In the <em>after-death</em> bardos, the same movement of mind actually relocates you — there is no body to anchor consciousness.</li>
+      <li>The body is the ship a bird keeps returning to across the ocean — a fixed reference point lost at death, when mind runs even wilder.</li>
+      <li>Value of a precious human birth: the ground to build stability, so we can make <em>definitive</em> rather than <em>provisional</em> plans for this life and the next.</li>
+    </ul>
+
+    <h3><span class="num">V</span>The Three Stages of the Path → the Three Prajnas</h3>
+    <ul class="points">
+      <li><span class="term">Study</span> → prajna of <em>understanding</em>. Milarepa's image: a <b>patch sewn over a hole</b> — useful, but never fuses with the fabric of your mindstream.</li>
+      <li><span class="term">Contemplation</span> → prajna of <em>experience</em>. Milarepa's image: <b>morning mist</b> — looks solid but burns off; glimpses of emptiness or bliss are not yet stable realization.</li>
+      <li><b>Pointed diagnosis:</b> the West has ample study and meditation but skips contemplation — the missing middle rung, which is why we struggle to join meditation with daily life. Contemplation is the bridge, "the lab that goes with the coursework."</li>
+      <li><span class="term">Meditation</span> → prajna of <em>realization</em> (carried into Session 2).</li>
+    </ul>
+
+    <h3><span class="num">VI</span>Practices for Contemplation — the Actual Assignment</h3>
+    <ul class="points">
+      <li><span class="term">Mindful life reflection</span>: review a day → a week → your whole life; spot the repeating patterns (the <em>Groundhog Day</em> loops); identify the single klesha you have <em>least</em> control over and work with it first.</li>
+      <li><span class="term">Analytical meditation on the emotions</span>: deliberately call up an emotion (e.g. attachment), feel its energy fully without suppressing or indulging it, then let it dissolve.</li>
+      <li><span class="term">Befriending intense emotions</span>: the frightening-stranger analogy — face the fear, come to know the emotion, learn how to subdue it.</li>
+    </ul>
+
+    <div class="takeaway">
+      <span class="lbl">Sit with this</span>
+      <p>Pure and impure appearance differ only in perception, not in nature — and contemplation is the missing rung. The analytical-meditation practices at the end are the real assignment, not the metaphysics.</p>
+    </div>
+  </details>
+
+  <!-- ============================================================= -->
+  <!-- SESSION 2                                                     -->
+  <!-- ============================================================= -->
+  <span id="s2" class="anchor"></span>
+  <details class="session" open>
+    <summary>
+      <span class="sess-num">Session 2</span>
+      <h2 class="sess-title">The Stage of Meditation &amp; the Practices<span class="caret">›</span></h2>
+    </summary>
+
+    <p class="orient">Picking up at the third stage — meditation — and running through Padmasambhava's concrete shamatha instructions to the chapter's close. More a practice manual than the previous section.</p>
+
+    <h3><span class="num">I</span>The Stage of Meditation → Prajna of Realization</h3>
+    <ul class="points">
+      <li>Transcendental knowledge that sees mind's nature directly; gives birth to egoless compassion — <span class="term">absolute bodhichitta</span>, the union of compassion and emptiness.</li>
+      <li>All methods reduce to two: <span class="term">shamatha</span> ("calm abiding" / resting meditation — stable one-pointed concentration that tames agitation) and <span class="term">vipashyana</span> ("clear seeing" — recognition of mind's nature, marked by openness and spaciousness).</li>
+      <li>Per Milarepa, meditation isn't meditating <em>on</em> anything — it's <em>familiarization</em> with mind's nature, resting beyond concept.</li>
+      <li>Milarepa's image: realization is a <b>clear, open sky</b> / unchanging vast space — once reached it stays; it does <em>not</em> come and go like the morning mist.</li>
+      <li>Distinction: the <span class="term">bardo of meditation</span> happens <em>within</em> this life but names specifically the resting in nonconceptual awareness — associated with <em>vipashyana</em>; the natural bardo of this life is where we train the foundations and <em>shamatha</em>.</li>
+    </ul>
+
+    <h3><span class="num">II</span>Foundational Practices (Ngöndro): Training &amp; Purification</h3>
+    <ul class="points">
+      <li>Without a solid foundation the main practice is unstable — a building without footings.</li>
+      <li><span class="term">Four common preliminaries — the four reminders:</span>
+        <ul>
+          <li>precious human birth</li>
+          <li>impermanence</li>
+          <li>karma</li>
+          <li>the shortcomings of samsara</li>
+        </ul>
+        — these turn the mind from samsaric attachment toward dharma.</li>
+      <li><span class="term">Four uncommon preliminaries:</span>
+        <ul>
+          <li><em>Refuge &amp; bodhichitta</em> — purifies karma of body; in Vajrayana a <b>sixfold refuge</b>: the Three Jewels (Buddha, Dharma, Sangha) + the Three Roots (guru, yidam, dakini mandalas).</li>
+          <li><em>Vajrasattva</em> recitation — purifies karma of speech; the "king of purification practices."</li>
+          <li><em>Mandala offering</em> — the practice of letting go of ego-clinging; accomplishes the two accumulations of merit and wisdom.</li>
+          <li><em>Guru yoga</em> — opens us to lineage blessings and transmission; the key to realization in Vajrayana.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3><span class="num">III</span>Settling the Mind — The Three Postures</h3>
+    <p>Padmasambhava's instructions for the three gates. Each gate — <span class="term">body, speech, mind</span> — has an outer, inner, and secret aspect.</p>
+    <ul class="points">
+      <li><b>Body:</b> outer = free from worldly activity; inner = free from physical religious activity (prostrations, mala); secret = free from any movement at all.
+        <ul>
+          <li>Adopt the <span class="term">seven postures of Vairochana</span> — a straight body straightens the <b>central channel</b>, so the <span class="foreign">nadis</span> (channels), <span class="foreign">pranas</span> (winds), and <span class="foreign">bindus</span> (essences) of the subtle vajra body function properly.</li>
+          <li><b>Horse-and-rider image:</b> <span class="foreign">prana</span> (Tib. <span class="foreign">lüng</span>) is the horse, mind is the rider — a calm, straight-moving horse means a calm, steady rider.</li>
+        </ul>
+      </li>
+      <li><b>Speech:</b> outer = free from idle chatter; inner = free from religious debate; secret = free from mantra/sadhana recitation.</li>
+      <li><b>Mind:</b> outer = free from negative thoughts; inner = free from <em>positive</em> thoughts too (even bodhichitta — generate it <em>before</em> the session, not during); secret = free from <em>any</em> thought whatsoever, however profound the insight.</li>
+    </ul>
+
+    <h3><span class="num">IV</span>The Actual Practice — Padmasambhava's Shamatha</h3>
+    <ul class="points">
+      <li><b>Motivation first:</b> arouse bodhichitta — "not solely for my own benefit but for all beings."</li>
+      <li><b>Confidence in the present:</b> "I am sitting here to realize the nature of mind <em>in this very session</em>" — cutting the habit of always deferring enlightenment to some future day.</li>
+    </ul>
+    <div class="image-note"><span class="lbl">Three methods with object</span>
+      <b>External object</b> — rest the gaze slightly downward on a focal support (pebble, flower, Buddha image); mixing mind with the perception yields sharper clarity than breath-focus, but keep the gaze focused <em>yet relaxed</em>. &nbsp;·&nbsp; <b>White bindu</b> — a luminous-yet-empty white sphere of light at the brow. &nbsp;·&nbsp; <b>Red bindu</b> — a candle-flame-sized red bindu (tinged blue) at the heart center, in a body visualized as hollow crystal. Yidam visualizations (Chenrezig, Amitabha, Vajrasattva, Vajrayogini) are themselves shamatha-with-object.
+    </div>
+    <ul class="points">
+      <li><b>Shamatha without object (two methods):</b> (1) gaze wide and upward into space — easy to fall into wildness or dullness, so re-intensify focus when needed; (2) gaze slightly downward into space, more emphasis on relaxing than focusing.</li>
+      <li><span class="term">Nonmeditation:</span> the objectless methods carry the quality of <em>nonmeditation</em> — the actual meditation of Mahamudra and Dzogchen. If you grip an object <em>and</em> think "I am meditating," that subtle distraction means you are <em>not</em> truly meditating. Being free even of "How am I doing?" is the beginning.</li>
+      <li><span class="term">Many short sessions:</span> daily practice for continuity; keep sessions <em>short and repeated</em> (many mini-sessions within one sitting) — this frees meditation from its two obstacles, <b>wildness and dullness</b>, and lets you end fresh rather than irritated.</li>
+    </ul>
+
+    <h3><span class="num">V</span>Deity Yoga</h3>
+    <ul class="points">
+      <li>Transforms clinging-to-ordinariness into confident <b>pride</b> in one's basic nature as an awakened being / ultimate deity.</li>
+      <li>Realizes the view of <span class="term">appearance-emptiness</span>, countering the belief that things are solid and real; turns impure, mundane appearances into pure appearances.</li>
+      <li>Grounded in the truth that <em>all</em> appearances — this life and after death — arise from mind alone; nothing substantial exists outside it.</li>
+      <li>Especially linked to the <span class="term">bardo of becoming</span> (the sixth): trained practitioners can arise as a deity and establish a sacred mandala at rebirth, securing liberation or at least an auspicious rebirth.</li>
+      <li>The Vajrayana form of shamatha/vipashyana: <b>creation stage</b> (generating the visualization) = shamatha; <b>completion stage</b> (dissolving it) = vipashyana. These are not beginner's practices but the most advanced means of bringing all experience to the path.</li>
+    </ul>
+
+    <h3><span class="num">VI</span>Setting a Specific Intention</h3>
+    <ul class="points">
+      <li>Be precise about motivation — not just "to transcend ego-clinging" in general, but targeting <em>your own strongest klesha first</em>, then the next, and the next.</li>
+      <li><b>Direct vs. indirect antidote:</b> a vague intention is like telling a hungry person where a grocery store is; a sharp one is like handing them a bowl of soup — the suffering is relieved on the spot.</li>
+      <li><b>Arrow-and-target image:</b> identify the target (your dominant emotion, found through contemplation — analyze <em>mind</em> first, not external appearances); the arrows are your practices of hearing, contemplating, meditating.</li>
+      <li><b>Dedicate the merit</b> at each session's end, for yourself and all beings troubled by that same klesha.</li>
+    </ul>
+
+    <h3><span class="num">VII</span>"For Only So Long" — the Chapter's Close</h3>
+    <ul class="points">
+      <li>The three stages yield, in sequence: <em>understanding</em> the nature of mind → <em>experiencing</em> it → <em>fully realizing</em> it.</li>
+      <li><b>Packing-the-suitcase image:</b> practicing these stages is gathering exactly what you'll need for the journey — so at death you won't scramble last-minute for a map or guidebook.</li>
+      <li><b>Postmeditation matters:</b> ease slowly out of sessions; carry mindfulness into ordinary activity — meditation and postmeditation are mutually reinforcing, "fuel to the fire."</li>
+      <li>Padmasambhava's main practices for this bardo: the <b>four foundational practices</b> and <b>shamatha meditation</b>.</li>
+    </ul>
+
+    <div class="takeaway">
+      <span class="lbl">Sit with this</span>
+      <p>The shamatha methods (external object, white bindu, red bindu, and the two objectless methods) and the "many short sessions" guidance are the parts that reward direct application — the practical core to carry into the Six Bardos teachings in December.</p>
+    </div>
+  </details>
+
+  <!-- ============================================================= -->
+  <!-- GLOSSARY                                                      -->
+  <!-- ============================================================= -->
+  <span id="glossary" class="anchor"></span>
+  <section class="glossary">
+    <h2>Glossary of Key Terms</h2>
+    <p class="sub">Recurring Tibetan and Sanskrit vocabulary from the sessions so far. Wylie in italics; add terms as we go.</p>
+    <dl class="gloss">
+      <div>
+        <dt><span class="script tib">བར་དོ།</span><span class="phon">bar do</span></dt>
+        <dd><span class="head">bardo</span> — an interval or transitional state between two moments of experience.</dd>
+      </div>
+      <div>
+        <dt><span class="script tib">ཞི་གནས།</span><span class="phon">zhi gnas · shamatha</span></dt>
+        <dd><span class="head">calm abiding</span> — stable, one-pointed, peaceful concentration; the "resting" meditation.</dd>
+      </div>
+      <div>
+        <dt><span class="script tib">ལྷག་མཐོང་།</span><span class="phon">lhag mthong · vipashyana</span></dt>
+        <dd><span class="head">clear / superior seeing</span> — recognition of mind's nature, spacious and open.</dd>
+      </div>
+      <div>
+        <dt><span class="script tib">ཤེས་རབ།</span><span class="phon">shes rab · prajña</span></dt>
+        <dd><span class="head">knowledge / insight</span> — of three kinds: understanding, experience, realization.</dd>
+      </div>
+      <div>
+        <dt><span class="script tib">སྔོན་འགྲོ།</span><span class="phon">sngon 'gro · ngöndro</span></dt>
+        <dd><span class="head">preliminary practices</span> — the four common (reminders) and four uncommon foundations.</dd>
+      </div>
+      <div>
+        <dt><span class="script tib">བྱང་ཆུབ་སེམས།</span><span class="phon">byang chub sems · bodhichitta</span></dt>
+        <dd><span class="head">awakened heart</span> — the wish to free all beings; "absolute" bodhichitta unites compassion and emptiness.</dd>
+      </div>
+      <div>
+        <dt><span class="script tib">ཉོན་མོངས།</span><span class="phon">nyon mongs · klesha</span></dt>
+        <dd><span class="head">afflicted / disturbing mind</span> — passion, aggression, ignorance, plus jealousy and pride.</dd>
+      </div>
+      <div>
+        <dt><span class="script tib">ཏིང་ངེ་འཛིན།</span><span class="phon">ting nge 'dzin · samadhi</span></dt>
+        <dd><span class="head">meditative absorption</span> — one-pointed concentration.</dd>
+      </div>
+      <div>
+        <dt><span class="script tib">རླུང་།</span><span class="phon">rlung · prana / lüng</span></dt>
+        <dd><span class="head">wind</span> — the "horse" to mind's "rider," moving through the channels of the subtle body.</dd>
+      </div>
+      <div>
+        <dt><span class="script tib">རྩ།</span><span class="phon">rtsa · nadi</span></dt>
+        <dd><span class="head">channel</span> — the pathways of the subtle vajra body; the central channel is straightened by upright posture.</dd>
+      </div>
+      <div>
+        <dt><span class="script tib">ཐིག་ལེ།</span><span class="phon">thig le · bindu</span></dt>
+        <dd><span class="head">essence / sphere of light</span> — visualized (white at the brow, red at the heart) as a shamatha support.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer>
+    <span class="yigo-sm">༄༅།</span>
+    <p>Reading notes for the Bardo Study Group · <em>Mind Beyond Death</em>, Dzogchen Ponlop Rinpoche.<br>
+    Original outline and synthesis for study use. Page references to the group's edition.</p>
+  </footer>
+
+</div>
+
+<!-- =================================================================
+     MAINTAINER'S NOTE — adding next week's session
+     -----------------------------------------------------------------
+     Each week: (1) add a <li> to nav.toc, (2) paste the block below
+     before the GLOSSARY comment, (3) bump "Sessions covered" and
+     "Last updated" in the masthead .meta, (4) add any new terms to
+     dl.gloss. Set the newest <details> to open; older ones can drop
+     the "open" attribute so the page stays scannable as it grows.
+
+     <span id="sN" class="anchor"></span>
+     <details class="session" open>
+       <summary>
+         <span class="sess-num">Session N</span>
+         <h2 class="sess-title">TITLE<span class="caret">›</span></h2>
+       </summary>
+       <p class="orient">One-line orientation — what this section covers.</p>
+
+       <h3><span class="num">I</span>Heading</h3>
+       <ul class="points">
+         <li>Point. Use <span class="term">term</span> for anchors and
+             <span class="foreign">italic</span> for Skt./Tib. words.</li>
+         <li>Sub-points nest in a plain <ul>…</ul> inside the <li>.</li>
+       </ul>
+
+       <div class="image-note"><span class="lbl">Label</span> Aside / method summary.</div>
+
+       <div class="takeaway">
+         <span class="lbl">Sit with this</span>
+         <p>The one or two things most worth carrying into practice.</p>
+       </div>
+     </details>
+
+     Glossary row template:
+     <div>
+       <dt><span class="script tib">TIBETAN།</span><span class="phon">wylie · sanskrit</span></dt>
+       <dd><span class="head">gloss</span> — short definition.</dd>
+     </div>
+     ================================================================= -->
+</body>
+</html>
